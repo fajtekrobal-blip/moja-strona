@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    background: #050817;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* ANIMOWANE TŁO */
+.background {
+    position: absolute;
+    inset: -20%;
+
+    background:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(0, 140, 255, 0.30),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(150, 0, 255, 0.32),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(35, 70, 180, 0.18),
+            transparent 40%
+        );
+
+    animation: move 10s ease-in-out infinite alternate;
+    filter: blur(10px);
+}
+
+/* SIATKA W TLE */
+.grid {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(100, 120, 255, 0.07) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(100, 120, 255, 0.07) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    transform:
+        perspective(500px)
+        rotateX(55deg)
+        scale(1.5);
+
+    transform-origin: center bottom;
+    opacity: 0.45;
+}
+
+/* ŚWIECĄCE KULE */
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+
+    animation: float 8s ease-in-out infinite;
+}
+
+.one {
+    width: 180px;
+    height: 180px;
+
+    background: rgba(0, 140, 255, 0.18);
+
+    left: 8%;
+    top: 15%;
+}
+
+.two {
+    width: 240px;
+    height: 240px;
+
+    background: rgba(160, 0, 255, 0.16);
+
+    right: 5%;
+    bottom: 8%;
+
+    animation-delay: -3s;
+}
+
+/* GŁÓWNE OKNO */
+.card {
+    position: relative;
+    z-index: 5;
+
+    width: min(90%, 720px);
+
+    padding: 70px 45px;
+
+    text-align: center;
+
+    border: 1px solid rgba(150, 170, 255, 0.25);
+
+    border-radius: 28px;
+
+    background: rgba(8, 12, 35, 0.58);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 0 80px rgba(60, 80, 255, 0.18);
+}
+
+/* MAŁY NAPIS */
+.badge {
+    display: inline-block;
+
+    padding: 8px 15px;
+
+    border:
+        1px solid
+        rgba(130, 150, 255, 0.35);
+
+    border-radius: 999px;
+
+    color: #b9c6ff;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 20px;
+}
+
+/* GŁÓWNY NAPIS */
+h1 {
+    font-size: clamp(48px, 10vw, 88px);
+
+    line-height: 1;
+
+    letter-spacing: -3px;
+
+    margin-bottom: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #69c8ff,
+            #9d7cff,
+            #d38cff,
+            #69c8ff
+        );
+
+    background-size: 250% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    animation:
+        gradient 5s linear infinite;
+}
+
+/* OPIS */
+p {
+    color: #b9c1df;
+
+    font-size: 17px;
+
+    margin-bottom: 35px;
+}
+
+/* PRZYCISK */
+.button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-width: 230px;
+
+    padding: 17px 30px;
+
+    border-radius: 14px;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #147dff,
+            #7b35ff
+        );
+
+    box-shadow:
+        0 0 25px
+        rgba(80, 80, 255, 0.45);
+
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s,
+        filter 0.25s;
+}
+
+/* EFEKT PO NAJECHANIU */
+.button:hover {
+    transform:
+        translateY(-5px)
+        scale(1.03);
+
+    filter: brightness(1.15);
+
+    box-shadow:
+        0 0 45px
+        rgba(100, 100, 255, 0.75);
+}
+
+/* IKONA PLAY */
+.play {
+    width: 0;
+    height: 0;
+
+    border-top:
+        7px solid transparent;
+
+    border-bottom:
+        7px solid transparent;
+
+    border-left:
+        11px solid white;
+}
+
+/* STOPKA */
+.footer {
+    margin-top: 30px;
+
+    color: #697294;
+
+    font-size: 12px;
+}
+
+/* ANIMACJE */
+@keyframes move {
+
+    from {
+        transform:
+            translate(-3%, -2%)
+            scale(1);
+    }
+
+    to {
+        transform:
+            translate(3%, 2%)
+            scale(1.08);
+    }
+}
+
+@keyframes float {
+
+    0%, 100% {
+        transform:
+            translate(0, 0);
+    }
+
+    50% {
+        transform:
+            translate(35px, -25px);
+    }
+}
+
+@keyframes gradient {
+
+    0% {
+        background-position:
+            0% center;
+    }
+
+    100% {
+        background-position:
+            250% center;
+    }
+}
+
+/* TELEFON */
+@media (max-width: 600px) {
+
+    .card {
+        padding: 55px 24px;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TŁO -->
+<div class="background"></div>
+
+<!-- SIATKA -->
+<div class="grid"></div>
+
+<!-- ŚWIETLNE KULE -->
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+
+<!-- GŁÓWNA STRONA -->
+<main class="card">
+
+    <div class="badge">
+        Welcome
+    </div>
+
+    <h1>
+        WELCOME
+    </h1>
+
+    <p>
+        Enter the experience and watch the video.
+    </p>
+
+
+    <!-- PRZYCISK DO YOUTUBE -->
+    <a
+        class="button"
+        href="https://youtube.com/shorts/r6thQqYVzDA"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+
+        <span class="play"></span>
+
+        WATCH VIDEO
+
+    </a>
+
+
+    <div class="footer">
+        Made with HTML &amp; CSS
+    </div>
+
+</main>
+
+</body>
+</html>
